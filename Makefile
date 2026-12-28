@@ -34,7 +34,7 @@ clean:
 release: clean
 	mkdir -p dwm-rysn-${VERSION}
 	cp -R LICENSE Makefile README config-*.h config.mk patchs addons\
-		drw.h util.h ${DWM_SRC} ${CPPTIME_SRC} dwm.png transient.c\
+		drw.h util.h ${DWM_SRC} dwm.png transient.c\
 		dwm-rysn.desktop dwm-rysn-${VERSION}
 	tar -cf dwm-rysn-${VERSION}.tar dwm-rysn-${VERSION}
 	gzip dwm-rysn-${VERSION}.tar
@@ -47,7 +47,6 @@ install: all
 	mkdir -p ${DESTDIR}/usr/share/dwm-rysn/dotfiles
 	cp -rf addons/dotfiles/${CONFIG}/* ${DESTDIR}/usr/share/dwm-rysn/dotfiles/
 	cp -f addons/scripts/* ${DESTDIR}/usr/share/dwm-rysn/
-	cp -f cpptime ${DESTDIR}/usr/share/dwm-rysn/cpptime
 	chmod 755 ${DESTDIR}/usr/share/dwm-rysn/ -R
 
 uninstall:
