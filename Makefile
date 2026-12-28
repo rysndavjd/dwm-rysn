@@ -5,17 +5,10 @@ include config.mk
 
 DWM_SRC = drw.c dwm.c util.c
 DWM_OBJ = ${DWM_SRC:.c=.o}
-CPPTIME_SRC = cpptime.cpp
 
-
-all: options dwm cpptime
+all: options dwm
 
 options:
-	@echo cpptime build options:
-	@echo "CXXFLAGS = ${CXXFLAGS}"
-	@echo "LDFLAGS  = ${CPPTIME_LDFLAGS}"
-	@echo "CXX      = ${CXX}"
-	@echo ""
 	@echo dwm-rysn build options:
 	@echo "CONFIG   = ${CONFIG}"
 	@echo "CFLAGS   = ${CFLAGS}"
@@ -31,15 +24,10 @@ ${DWM_OBJ}: config.h config.mk
 config.h:
 	ln -srf ./config-${CONFIG}.h ./config.h
 
-cpptime:
-	${CXX} -o $@ ${CPPTIME_SRC} ${CXXFLAGS} ${CPPTIME_LDFLAGS}
-	strip $@ 
-
 dwm: ${DWM_OBJ}
 	${CC} -o $@ ${DWM_OBJ} ${DWM_LDFLAGS}
 
 clean:
-	rm -f cpptime 
 	rm -f dwm ${DWM_OBJ} dwm-rysn-${VERSION}.tar.gz
 	rm -f config.h
 

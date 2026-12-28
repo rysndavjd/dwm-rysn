@@ -45,6 +45,8 @@
 #include "drw.h"
 #include "util.h"
 #include <spawn.h>
+#include <poll.h>
+#include <time.h>
 
 /* macros */
 #define BUTTONMASK              (ButtonPressMask|ButtonReleaseMask)
@@ -1701,11 +1703,27 @@ void
 run(void)
 {
 	XEvent ev;
-	/* main event loop */
+	struct pollfd pfd = { .fd = ConnectionNumber(dpy), .events = POLLIN };
+	struct timespec ts;
+	time_t last = 0;
+
 	XSync(dpy, False);
-	while (running && !XNextEvent(dpy, &ev))
-		if (handler[ev.type])
-			handler[ev.type](&ev); /* call handler */
+	while (running) {
+		clock_gettime(CLOCK_REALTIME, &ts);
+		if (ts.tv_sec / 60 != last) {
+			last = ts.tv_sec / 60;
+			updatestatus();
+		}
+
+		/* handle all queued X events */
+		while (running && XPending(dpy)) {
+			XNextEvent(dpy, &ev);
+			if (handler[ev.type])
+				handler[ev.type](&ev);
+		}
+
+		if (running)
+			poll(&pfd, 1, (60 - ts.tv_sec % 60) * 1000 - ts.tv_nsec / 1000000);	}
 }
 
 void
@@ -2460,7 +2478,7 @@ updatenumlockmask(void)
 	XModifierKeymap *modmap;
 
 	numlockmask = 0;
-	if (!(modmap = XGetModifierMapping(dpy)))
+	modmap = XGetModifierMapping(dpy);
 	for (i = 0; i < 8; i++)
 		for (j = 0; j < modmap->max_keypermod; j++)
 			if (modmap->modifiermap[i * modmap->max_keypermod + j]
@@ -2516,8 +2534,9 @@ updatesizehints(Client *c)
 void
 updatestatus(void)
 {
-	if (!gettextprop(root, XA_WM_NAME, stext, sizeof(stext)))
-		strcpy(stext, "dwm-"VERSION);
+	time_t now = time(NULL);
+
+	strftime(stext, sizeof(stext), "%a %d %b %I:%M", localtime(&now));
 	drawbar(selmon);
 	updatesystray();
 }

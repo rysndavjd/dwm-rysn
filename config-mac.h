@@ -33,7 +33,6 @@ static const char *const autostart[] = {
 	"/usr/bin/nm-applet", NULL,
 	"/usr/bin/blueman-applet", NULL,
 	"/usr/bin/pasystray", NULL,
-	"/usr/share/dwm-rysn/cpptime", NULL,
 	NULL /* terminate */
 };
 

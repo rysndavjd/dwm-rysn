@@ -2,7 +2,6 @@
 CONFIG ?= "desktop"
 
 VERSION = 2.0.0
-CPPTIME_VERSION = 0.2
 
 # paths
 PREFIX ?= /usr
@@ -29,9 +28,7 @@ LIBS = -L${X11LIB} -lX11 -lXcursor ${XINERAMALIBS} ${FREETYPELIBS}
 # flags
 CPPFLAGS = -D_DEFAULT_SOURCE -D_BSD_SOURCE -D_XOPEN_SOURCE=700L -DVERSION=\"${VERSION}\" ${XINERAMAFLAGS}
 CFLAGS   = -std=c99 -pedantic -Wall -Wno-deprecated-declarations -O2 ${INCS} ${CPPFLAGS}
-CXXFLAGS = -std=c++17 -Wall -Wextra -O2
 DWM_LDFLAGS  = ${LIBS}
-CPPTIME_LDFLAGS = 
 
 # compiler and linker
 CC = cc
