@@ -1,7 +1,7 @@
 # The default config used will be desktop
 CONFIG ?= "desktop"
 
-VERSION = 2.0.0
+VERSION = 2.1.0
 
 # paths
 PREFIX ?= /usr
