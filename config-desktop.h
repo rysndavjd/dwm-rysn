@@ -80,11 +80,13 @@ static const Layout layouts[] = {
 /* commands */
 static const char *roficmd[] 	= { "rofi", "-show", "drun", NULL };
 static const char *termcmd[]  	= { "kitty", NULL };
-static const char *flameshot[] 	= { "/usr/bin/flameshot", "gui", NULL };
-static const char *lock[] 		= { "/usr/bin/slock", NULL };
+static const char *flameshot[] 	= { "flameshot", "gui", NULL };
+static const char *lock[] 		= { "slock", NULL };
 static const char *volumeinc[]  = { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "+10%", NULL };
 static const char *volumedec[] 	= { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "-10%", NULL };
 static const char *volumemute[] = { "pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle", NULL };
+static const char *thunar[] = { "thunar", "/", NULL };
+static const char *vscode[] = { "code", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        			argument */
@@ -99,7 +101,9 @@ static const Key keys[] = {
 	{ MODKEY,             			XK_F2,     spawn,          			{.v = volumedec } },		
 	{ MODKEY,             			XK_F1, 	   spawn,          			{.v = volumemute } },
 	{ MODKEY|ControlMask,           XK_w,  	   spawn,          			SHCMD ("feh --randomize --bg-fill /usr/share/rysn-wallpapers/*")},
-	
+	{ MODKEY,                       XK_e,      spawn,    				{.v = thunar } },
+	{ MODKEY,                       XK_c,      spawn,    				{.v = vscode } },
+
 	// Toggles
 	{ MODKEY,             		    XK_f,      togglefullscr,  			{0} },
 	{ MODKEY,			    		XK_space,  togglefloating, 			{0} },
@@ -122,7 +126,6 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_f,      setlayout,      			{.v = &layouts[1]} },
 	{ MODKEY|ShiftMask,             XK_m,      setlayout,      			{.v = &layouts[2]} },
 	{ MODKEY,                       XK_Tab,    view,           			{0} },
-	{ MODKEY,                       XK_e,      setlayout,      			{0} },	
 
 	// Multi Monitor
 	{ MODKEY|ShiftMask,             XK_i,      tagmon,         			{.i = -1 } },
@@ -151,9 +154,6 @@ static const Key keys[] = {
 /* click can be ClkTagBar, ClkLtSymbol, ClkStatusText, ClkWinTitle, ClkClientWin, or ClkRootWin */
 static const Button buttons[] = {
 	/* click                event mask      button          function        argument */
-	{ ClkLtSymbol,          0,              Button1,        setlayout,      {0} },
-	{ ClkLtSymbol,          0,              Button3,        setlayout,      {.v = &layouts[2]} },
-	{ ClkStatusText,        0,              Button2,        spawn,          {.v = termcmd } },
 	{ ClkClientWin,         MODKEY,         Button1,        movemouse,      {0} },
 	{ ClkClientWin,         MODKEY,         Button2,        togglefloating, {0} },
 	{ ClkClientWin,         MODKEY,         Button3,        resizemouse,    {0} },
